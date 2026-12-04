@@ -18,6 +18,12 @@ printf 'bfs 5 5\n#####\n# . #\n# $ #\n# @ #\n#####\n' | ./engine/solver
 
 On Windows, use WSL or compile with a C++17 compiler. No database or API key required.
 
+## Online multiplayer
+- Deploy the site and open the same HTTPS URL on both devices. Online play uses PeerJS for room signaling and a direct WebRTC connection between players; both devices need internet access.
+- On the first device, select a puzzle and choose **Create room**. Share the six-character room code with the other player.
+- On the second device, enter the code and choose **Join**. The host uses WASD; the guest uses the arrow keys. The host's board state is authoritative and updates are synchronized automatically.
+- Either player can leave with **Leave room**. Online rooms are temporary and require both players to stay connected; no account or database is used.
+
 ## Viva
 BFS: FIFO queue. DFS: LIFO stack with best depth and 60-move cap. Greedy: min-heap ordered by h. A*: min-heap ordered by g+h, best g per state.
 A state contains the player and box positions, with fixed walls/targets. All four search the same graph; cost is total moves, not pushes. Shared safe wall-corner pruning, 60,000 expansion limit and 1.8 second time limit. Exhaustion and resource limits are different. The nearest-target Manhattan sum is admissible and consistent (one push changes h by at most one). BFS and A* return shortest-move solutions if they find a goal. All runtime measurements are actual C++ execution time; no mock benchmarks.
