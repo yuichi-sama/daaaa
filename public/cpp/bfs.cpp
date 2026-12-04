@@ -1,4 +1,4 @@
-#include "common.h"
+how #include "common.h"
 
 // BFS: first in, first out.
 Result bfs(const Board& board, const Node& initial) {
